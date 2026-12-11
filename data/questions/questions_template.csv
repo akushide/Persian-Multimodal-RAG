@@ -1,0 +1,2 @@
+qid,split,domain,document_id,qtype,difficulty,question,gold_answer,gold_evidence_ids,gold_article_numbers,gold_table_figure_ids,gold_document_version,gold_effective_date,required_units,annotation_status,notes
+EXAMPLE_DO_NOT_SCORE,dev,technical,example_doc,textual,easy,نمونه پرسش را با پرسش واقعی جایگزین کنید.,پاسخ مرجع نمونه,example_doc:p0001,19-1,,v1,1405-01-01,,illustrative,این ردیف نمونه است و نباید وارد ارزیابی شود.
