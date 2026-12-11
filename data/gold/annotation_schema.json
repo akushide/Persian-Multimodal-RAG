@@ -1,0 +1,16 @@
+{
+  "qid": "unique question identifier",
+  "gold_answer": "reference answer authored by domain expert",
+  "gold_evidence_ids": [
+    "DOC_ID:p0001"
+  ],
+  "gold_article_numbers": [
+    "article/clause identifiers when applicable"
+  ],
+  "gold_table_figure_ids": [
+    "table/figure identifiers when applicable"
+  ],
+  "gold_document_version": "exact source version",
+  "gold_effective_date": "effective date in ISO or documented local format",
+  "annotation_status": "draft|reviewed|adjudicated|illustrative"
+}
