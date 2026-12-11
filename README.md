@@ -1,2 +1,50 @@
-# Persian-Multimodal-RAG
-A Comparative Framework for Text, Visual and Hybrid Multimodal RAG
+# Persian Multimodal RAG
+**A Comparative Framework for Text, Visual and Hybrid Multimodal RAG**
+
+این مخزن چارچوبی اولیه برای مقایسه سه رویکرد بازیابی در اسناد فارسی و فنی فراهم می‌کند:
+
+- **Text RAG:** بازیابی ترکیبی متنی با embedding چندزبانه و BM25.
+- **Visual RAG (baseline):** بازیابی صفحه با ویژگی‌های تصویری CLIP.
+- **Hybrid RAG:** ادغام رتبه‌بندی بازیابی متنی و تصویری با Reciprocal Rank Fusion (RRF).
+
+## وضعیت این نسخه
+این نسخه یک starter/pilot است و نباید نتایج آن به‌عنوان اثبات برتری یک معماری تلقی شود. مقایسه معتبر نیازمند corpus، پرسش‌ها، top-k و بودجه شواهد کنترل‌شده و ثبت نسخه مدل‌ها و تنظیمات است.
+
+## نصب
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## آماده‌سازی داده
+PDFهای مجاز و مورد استفاده پژوهش را در `data/corpus/` قرار دهید:
+```bash
+python scripts/prepare_corpus.py --input data/corpus --output data/processed
+```
+خروجی شامل متن استخراج‌شده و تصویر هر صفحه در `data/processed/` است.
+
+## اجرای بازیابی
+قالب پرسش‌ها در `data/questions/questions_template.csv` قرار دارد. پیش از اجرا، ردیف نمونه را با پرسش‌های واقعی و شناسه شواهد gold جایگزین کنید.
+```bash
+python scripts/run_retrieval.py --questions data/questions/questions_template.csv --method text --top-k 10
+python scripts/run_retrieval.py --questions data/questions/questions_template.csv --method visual --top-k 10
+python scripts/run_retrieval.py --questions data/questions/questions_template.csv --method hybrid --top-k 10
+```
+
+## ارزیابی
+```bash
+python scripts/evaluate_retrieval.py --runs out/text_run.jsonl --questions data/questions/questions_template.csv --k 10
+```
+معیارهای فعلی: Recall@K، Precision@K، MRR@K و nDCG@K.
+
+## محدودیت‌های شناخته‌شده
+- OCR اختصاصی برای PDFهای اسکن‌شده هنوز پیاده‌سازی نشده است.
+- استخراج ساختاریافته جدول‌ها و شکل‌ها هنوز وجود ندارد.
+- بازوی Visual از CLIP عمومی به‌عنوان baseline استفاده می‌کند؛ ColPali هنوز اضافه نشده است.
+- این نسخه هنوز به pipeline و judge پروژه ChunKRAG متصل نشده است.
+- اسکریپت ارزیابی فعلی ساده است و پیش از استفاده پژوهشی باید با داده‌های gold کنترل و آزمون شود.
+
+## مسیر توسعه پژوهش
+برنامه مرحله‌ای و قالب ثبت آزمایش‌ها در پوشه `docs/` آمده است. فرضیه برتری Hybrid باید با آزمایش کنترل‌شده بررسی شود، نه اینکه از پیش مفروض گرفته شود.
