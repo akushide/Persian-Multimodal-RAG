@@ -1,16 +1,29 @@
 {
-  "qid": "unique question identifier",
-  "gold_answer": "reference answer authored by domain expert",
-  "gold_evidence_ids": [
-    "DOC_ID:p0001"
-  ],
-  "gold_article_numbers": [
-    "article/clause identifiers when applicable"
-  ],
-  "gold_table_figure_ids": [
-    "table/figure identifiers when applicable"
-  ],
-  "gold_document_version": "exact source version",
-  "gold_effective_date": "effective date in ISO or documented local format",
-  "annotation_status": "draft|reviewed|adjudicated|illustrative"
+  "description": "One question-level gold annotation. CSV representation uses semicolon-delimited evidence IDs; JSON representation uses arrays.",
+  "required": ["qid", "question", "gold_answer", "gold_evidence_ids", "annotation_status"],
+  "properties": {
+    "qid": "Unique question identifier",
+    "split": "dev|test (or another documented split)",
+    "domain": "technical|legal_admin|engineering (controlled project taxonomy)",
+    "document_id": "Stable source document identifier",
+    "qtype": "textual|tabular|visual|cross_modal|multi_page|temporal_legal|engineering",
+    "difficulty": "Documented difficulty label",
+    "question": "Question text",
+    "gold_answer": "Reference answer authored or reviewed by a domain expert",
+    "gold_evidence_ids": ["DOC_ID:p0001"],
+    "gold_article_numbers": ["Article/clause identifiers when applicable"],
+    "gold_table_figure_ids": ["Table/figure identifiers when applicable"],
+    "gold_document_version": "Exact source version",
+    "gold_effective_date": "Effective date in ISO or documented local format",
+    "required_units": "Expected units for numerical questions, when applicable",
+    "annotation_status": "draft|reviewed|adjudicated|illustrative",
+    "notes": "Annotation rationale, ambiguity, or adjudication notes"
+  },
+  "scoring_policy": {
+    "included_statuses": ["reviewed", "adjudicated"],
+    "excluded_statuses": ["draft", "illustrative"],
+    "evidence_id_format": "DOC_ID:p0001",
+    "csv_evidence_delimiter": ";",
+    "duplicate_evidence_ids": "Deduplicated while preserving first occurrence"
+  }
 }
