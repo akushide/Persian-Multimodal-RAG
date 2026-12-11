@@ -1,4 +1,8 @@
 import unittest
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from mmrag.evaluation.gold import (
     is_scorable,
@@ -18,6 +22,7 @@ class GoldSchemaTests(unittest.TestCase):
         row = {
             "qid": "q1",
             "question": "پرسش آزمایشی",
+            "gold_answer": "پاسخ مرجع",
             "gold_evidence_ids": "",
             "annotation_status": "reviewed",
         }
@@ -27,6 +32,7 @@ class GoldSchemaTests(unittest.TestCase):
         row = {
             "qid": "example",
             "question": "نمونه",
+            "gold_answer": "پاسخ نمونه",
             "gold_evidence_ids": "doc:p1",
             "annotation_status": "illustrative",
         }
@@ -37,6 +43,7 @@ class GoldSchemaTests(unittest.TestCase):
         row = {
             "qid": "q1",
             "question": "پرسش",
+            "gold_answer": "پاسخ",
             "gold_evidence_ids": "doc:p1",
             "annotation_status": "final",
         }
