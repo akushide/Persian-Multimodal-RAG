@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 
 
 SCORABLE_STATUSES = {"reviewed", "adjudicated"}
-REQUIRED_FIELDS = {"qid", "question", "gold_evidence_ids", "annotation_status"}
+REQUIRED_FIELDS = {"qid", "question", "gold_answer", "gold_evidence_ids", "annotation_status"}
 
 
 def parse_evidence_ids(value) -> list[str]:
