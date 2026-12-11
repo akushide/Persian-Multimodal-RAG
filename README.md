@@ -48,3 +48,27 @@ python scripts/evaluate_retrieval.py --runs out/text_run.jsonl --questions data/
 
 ## مسیر توسعه پژوهش
 برنامه مرحله‌ای و قالب ثبت آزمایش‌ها در پوشه `docs/` آمده است. فرضیه برتری Hybrid باید با آزمایش کنترل‌شده بررسی شود، نه اینکه از پیش مفروض گرفته شود.
+
+## اعتبارسنجی داده و آزمون معیارها
+
+پیش از اجرای benchmark، CSV پرسش‌ها را اعتبارسنجی کنید:
+
+```bash
+python scripts/validate_questions.py --questions data/questions/questions_template.csv
+```
+
+فقط رکوردهای دارای `annotation_status=reviewed` یا `adjudicated` وارد امتیازدهی می‌شوند؛ رکوردهای `draft` و `illustrative` کنار گذاشته می‌شوند. شناسه شواهد در CSV با نقطه‌ویرگول جدا می‌شود.
+
+آزمون‌های واحد (بدون نیاز به اجرای مدل یا دانلود وزن‌ها):
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+ارزیابی بازیابی خروجی per-query در CSV ذخیره می‌کند:
+
+```bash
+python scripts/evaluate_retrieval.py --runs out/text_run.jsonl --questions data/questions/questions_template.csv --k 10
+```
+
+Precision@K از K به‌عنوان مخرج استفاده می‌کند؛ بنابراین اگر کمتر از K نتیجه برگردد، جایگاه‌های برنگشته غیرمرتبط محسوب می‌شوند. شناسه‌های تکراری در رتبه‌بندی فقط یک‌بار شمرده می‌شوند. اجرای benchmark نیازمند حداقل یک شاهد gold برای هر پرسش امتیازدهی‌شونده است.
