@@ -2,8 +2,6 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 from PIL import Image
-import torch
-from transformers import CLIPModel, CLIPProcessor
 
 class TextRetriever:
     def __init__(self, rows, model_name="intfloat/multilingual-e5-large"):
@@ -27,29 +25,18 @@ class TextRetriever:
         return [(int(i), float(scores[i])) for i in idx]
 
 class ClipPageRetriever:
-    def __init__(self, rows, model_name="openai/clip-vit-base-patch32"):
+    """Multilingual CLIP: Persian-capable text encoder aligned to CLIP ViT-B/32 image space."""
+    def __init__(self, rows, image_model="clip-ViT-B-32",
+                 text_model="sentence-transformers/clip-ViT-B-32-multilingual-v1"):
         self.rows = rows
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.model = CLIPModel.from_pretrained(model_name).to(self.device)
-        self.processor = CLIPProcessor.from_pretrained(model_name)
         images = [Image.open(r["image_path"]).convert("RGB") for r in rows]
-        self.image_features = []
-        batch_size = 8
-        with torch.no_grad():
-            for start in range(0, len(images), batch_size):
-                batch = images[start:start+batch_size]
-                inputs = self.processor(images=batch, return_tensors="pt", padding=True).to(self.device)
-                feats = self.model.get_image_features(**inputs)
-                feats = feats / feats.norm(dim=-1, keepdim=True)
-                self.image_features.append(feats.cpu())
-        self.image_features = torch.cat(self.image_features, dim=0)
+        self.image_features = SentenceTransformer(image_model).encode(
+            images, batch_size=8, normalize_embeddings=True, show_progress_bar=True)
+        self.text_encoder = SentenceTransformer(text_model)
 
     def search(self, query, k=10):
-        inputs = self.processor(text=[query], return_tensors="pt", padding=True, truncation=True).to(self.device)
-        with torch.no_grad():
-            feat = self.model.get_text_features(**inputs)
-            feat = feat / feat.norm(dim=-1, keepdim=True)
-            scores = (self.image_features.to(self.device) @ feat[0]).cpu().numpy()
+        feat = self.text_encoder.encode([query], normalize_embeddings=True)[0]
+        scores = np.dot(self.image_features, feat)
         idx = np.argsort(-scores)[:k]
         return [(int(i), float(scores[i])) for i in idx]
 

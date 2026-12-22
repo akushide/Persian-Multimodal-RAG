@@ -8,6 +8,7 @@ from mmrag.evaluation.gold import (
     is_scorable,
     parse_evidence_ids,
     validate_question_record,
+    validate_gold_evidence_against_corpus,
 )
 
 
@@ -48,6 +49,26 @@ class GoldSchemaTests(unittest.TestCase):
             "annotation_status": "final",
         }
         self.assertTrue(any("annotation_status" in error for error in validate_question_record(row)))
+
+    def test_gold_evidence_must_exist_in_corpus(self):
+        records = [{
+            "qid": "q1",
+            "gold_evidence_ids": "doc:p1;doc:p_missing",
+        }]
+        errors = validate_gold_evidence_against_corpus(
+            records, {"doc:p1", "doc:p2"}
+        )
+        self.assertEqual(
+            errors,
+            ["q1: Gold evidence ID not found in corpus: doc:p_missing"],
+        )
+
+    def test_gold_evidence_validation_accepts_existing_ids(self):
+        records = [{"qid": "q1", "gold_evidence_ids": "doc:p1;doc:p2"}]
+        self.assertEqual(
+            validate_gold_evidence_against_corpus(records, {"doc:p1", "doc:p2"}),
+            [],
+        )
 
 
 if __name__ == "__main__":
