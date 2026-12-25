@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen3-VL-Embedding-2B", "revision": "9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda", "dpi": 120, "rrf_k": 60, "top_k": 10, "dtype": "float16", "gpu": "Tesla T4"}

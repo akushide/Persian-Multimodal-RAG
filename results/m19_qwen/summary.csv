@@ -1,0 +1,10 @@
+set,method,recall_at_k,mrr_at_k,ndcg_at_k
+pilot,text,0.8,0.586,0.63
+pilot,visual,0.35,0.259,0.279
+pilot,hybrid,0.783,0.461,0.53
+text,text,0.775,0.61,0.598
+text,visual,0.378,0.25,0.255
+text,hybrid,0.686,0.591,0.542
+table,text,0.917,0.687,0.743
+table,visual,0.292,0.1,0.144
+table,hybrid,0.917,0.358,0.491
